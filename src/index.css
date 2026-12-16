@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-warm-alabaster: #F9F9F6;
+  --color-soft-linen: #F0F2ED;
+  --color-muted-sage: #A3B5A6;
+  --color-deep-sage: #5C7462;
+  --color-charcoal-olive: #1E2420;
+  --color-slate-gray: #5A635D;
+
+  --color-primary: #5C7462;
+  --color-primary-text: #5C7462;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #4C6453;
+  --color-surface: #F9F9F6;
+  --color-on-surface: #1E2420;
+  --color-surface-container: #F0F2ED;
+  --color-on-surface-container: #1E2420;
+  --color-on-surface-variant: #5A635D;
+  --color-outline: #A3B5A6;
+  --color-outline-variant: #DFE4DD;
+
+  --font-display: "SUSE", sans-serif;
+  --font-headline: "SUSE", sans-serif;
+  --font-title: "SUSE", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-label: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 72px;
+  --spacing-4xl: 96px;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 250ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  --color-primary: #5C7462;
+  --color-primary-text: #95B89E;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #6C8973;
+  --color-surface: #131715;
+  --color-on-surface: #F0F3EE;
+  --color-surface-container: #1B211E;
+  --color-on-surface-container: #F0F3EE;
+  --color-on-surface-variant: #B3BEB6;
+  --color-outline: #3B493F;
+  --color-outline-variant: #27302A;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes float-gentle-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0);
+  }
+}
+
+@keyframes float-gentle-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-5px, 9px, 0);
+  }
+}
+
+@keyframes float-gentle-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, 7px, 0);
+  }
+}
+
+.animate-float-a {
+  animation: float-gentle-a 6.4s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-gentle-b 7.2s ease-in-out infinite;
+}
+
+.animate-float-c {
+  animation: float-gentle-c 8s ease-in-out infinite;
+}
+
+@keyframes superman-hover {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes superman-shadow {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scaleX(0.82) scaleY(0.82);
+    opacity: 0.12;
+  }
+}
+
+.animate-superman-hover {
+  animation: superman-hover 3.6s ease-in-out infinite;
+}
+
+.animate-superman-shadow {
+  animation: superman-shadow 3.6s ease-in-out infinite;
+}
+
+@keyframes lamp-pull {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    transform: translate3d(0, 7px, 0);
+  }
+  70% {
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lamp-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(2.4deg);
+  }
+  65% {
+    transform: rotate(-1.8deg);
+  }
+}
+
+.animate-lamp-pull {
+  animation: lamp-pull 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-lamp-sway {
+  transform-origin: top center;
+  animation: lamp-sway 700ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ardian Pratama — Head of Programming Dept.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="69d5cf2433786c6e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-alabaster': '#F9F9F6',
+        'soft-linen': '#F0F2ED',
+        'muted-sage': '#A3B5A6',
+        'deep-sage': '#5C7462',
+        'charcoal-olive': '#1E2420',
+        'slate-gray': '#5A635D',
+        'primary': '#5C7462',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4C6453',
+        'surface': '#F9F9F6',
+        'on-surface': '#1E2420',
+        'surface-container': '#F0F2ED',
+        'on-surface-container': '#1E2420',
+        'on-surface-variant': '#5A635D',
+        'outline': '#A3B5A6',
+        'outline-variant': '#DFE4DD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '72px',
+        '4xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"SUSE"', 'sans-serif'],
+        'headline': ['"SUSE"', 'sans-serif'],
+        'title': ['"SUSE"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Header Navigasi Sederhana -->
+    <header class="w-full bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-lg md:px-2xl py-lg flex items-center justify-between gap-md">
+        <a href="#tentang" class="inline-flex items-center gap-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary font-headline text-label-lg" data-design-text-token="label-lg">AP</span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Ardian Pratama</span>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-xl">
+          <a href="#tentang" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tentang</a>
+          <a href="#keahlian" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Keahlian</a>
+          <a href="#proyek" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Proyek</a>
+          <a href="#kontak" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Kontak</a>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Menu Mobile -->
+      <nav id="mobile-nav" aria-label="Navigasi mobile" hidden class="md:hidden border-t border-outline-variant bg-surface px-lg py-md">
+        <div class="flex flex-col gap-md">
+          <a href="#tentang" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-xs" data-design-text-token="label-lg">Tentang</a>
+          <a href="#keahlian" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-xs" data-design-text-token="label-lg">Keahlian</a>
+          <a href="#proyek" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-xs" data-design-text-token="label-lg">Proyek</a>
+          <a href="#kontak" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-xs" data-design-text-token="label-lg">Kontak</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section id="tentang" class="max-w-6xl mx-auto px-lg md:px-2xl py-3xl md:py-4xl">
+        <div class="max-w-3xl flex flex-col items-start gap-lg">
+          <!-- Badge Jabatan Deep Sage -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Head of Programming Dept.</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Ardian Pratama</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            Memimpin departemen pemrograman beranggotakan 60+ engineer dalam merancang dan mengoperasikan sistem perangkat lunak berskala enterprise. Berfokus pada arsitektur terdistribusi yang andal, efisiensi siklus pengiriman produk, serta pengembangan kultur rekayasa yang disiplin dan kolaboratif.
+          </p>
+
+          <div class="pt-sm">
+            <a href="#kontak" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span data-design-text-token="label-lg">Diskusikan Kolaborasi</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian Keahlian Utama -->
+      <section id="keahlian" class="max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant">
+        <div class="flex flex-col gap-2xl">
+          <div class="flex flex-col gap-sm max-w-2xl">
+            <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Keahlian Utama</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Tiga pilar kompetensi yang menopang keandalan sistem teknis dan pertumbuhan organisasi engineering.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-lg">
+            <!-- Kartu Keahlian 1 -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-start gap-lg p-xl rounded-md bg-surface-container border border-outline transition-colors duration-state-change ease-state-change hover:border-primary">
+              <header class="flex flex-col gap-md">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">architecture</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Arsitektur Sistem &amp; Skalabilitas</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Merancang sistem terdistribusi dan infrastruktur cloud-native yang tangguh untuk menangani jutaan transaksi harian dengan latensi rendah.
+              </p>
+            </article>
+
+            <!-- Kartu Keahlian 2 -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-start gap-lg p-xl rounded-md bg-surface-container border border-outline transition-colors duration-state-change ease-state-change hover:border-primary">
+              <header class="flex flex-col gap-md">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Kepemimpinan &amp; Kultur Engineering</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Membangun tim lintas fungsi dengan standar code review yang ketat, jalur karier teknis yang jelas, serta program mentoring berkelanjutan.
+              </p>
+            </article>
+
+            <!-- Kartu Keahlian 3 -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-start gap-lg p-xl rounded-md bg-surface-container border border-outline transition-colors duration-state-change ease-state-change hover:border-primary">
+              <header class="flex flex-col gap-md">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">speed</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Strategi Teknis &amp; Pengiriman</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Menyelaraskan peta jalan teknologi dengan target bisnis, mengotomatiskan alur CI/CD, dan menekan utang teknis secara terukur.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian Proyek & Pencapaian -->
+      <section id="proyek" class="max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant">
+        <div class="flex flex-col gap-2xl">
+          <div class="flex flex-col gap-sm max-w-2xl">
+            <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Proyek &amp; Pencapaian</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Inisiatif strategis yang menghasilkan peningkatan keandalan sistem, kecepatan rilis, dan retensi talenta.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-lg">
+            <!-- Studi Kasus 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-lg p-xl rounded-md bg-surface-container border border-outline transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="flex flex-col gap-md">
+                <header class="flex flex-col gap-xs">
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Head of Programming &amp; Lead Architect</p>
+                  <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Modernisasi Platform Core Banking</h3>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty tabular-nums" data-design-text-token="body-md">
+                  Memimpin migrasi 18 layanan monolitik ke arsitektur event-driven, memangkas latensi transaksi hingga 42% dan menjaga SLA produksi 99,98%.
+                </p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-sm pt-md border-t border-outline-variant">
+                <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="outlined" class="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Distributed Systems</span>
+                <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="outlined" class="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">FinTech</span>
+              </footer>
+            </article>
+
+            <!-- Studi Kasus 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-lg p-xl rounded-md bg-surface-container border border-outline transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="flex flex-col gap-md">
+                <header class="flex flex-col gap-xs">
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Engineering Director</p>
+                  <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Otomatisasi Pipeline CI/CD &amp; DevSecOps</h3>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty tabular-nums" data-design-text-token="body-md">
+                  Merombak alur pengujian otomatis dan deployment terpadu untuk 12 skuad produk, meningkatkan frekuensi rilis hingga 3,2x per minggu.
+                </p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-sm pt-md border-t border-outline-variant">
+                <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="outlined" class="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Platform Engineering</span>
+                <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="outlined" class="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">DevSecOps</span>
+              </footer>
+            </article>
+
+            <!-- Studi Kasus 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-lg p-xl rounded-md bg-surface-container border border-outline transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="flex flex-col gap-md">
+                <header class="flex flex-col gap-xs">
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Head of Programming Dept.</p>
+                  <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Restrukturisasi Organisasi &amp; Skalabilitas Tim</h3>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty tabular-nums" data-design-text-token="body-md">
+                  Membentuk kerangka jenjang karier teknis dan program onboarding 30 hari bagi 60+ engineer, menurunkan tingkat turnover tahunan sebesar 28%.
+                </p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-sm pt-md border-t border-outline-variant">
+                <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="outlined" class="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Engineering Leadership</span>
+                <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="outlined" class="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Org Design</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Minimalis -->
+    <footer id="kontak" class="w-full border-t border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl flex flex-col gap-xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-lg">
+          <div class="flex flex-col gap-sm max-w-xl">
+            <h2 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Terbuka untuk kolaborasi strategis dan konsultasi kepemimpinan teknis.
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Silakan hubungi saya secara langsung untuk mendiskusikan peran eksekutif teknologi, audit arsitektur, atau kemitraan rekayasa.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <a href="mailto:ardian.pratama@engineering-lead.id" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg">Kirim Email</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/ardianpratama" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-surface border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg">LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-lg border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+          <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">
+            © 2026 Ardian Pratama — Head of Programming Dept.
+          </p>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            Jakarta, Indonesia
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (!toggle || !nav) return;
+
+      toggle.addEventListener('click', function () {
+        var isHidden = nav.hasAttribute('hidden');
+        if (isHidden) {
+          nav.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          nav.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      var links = nav.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function () {
+          nav.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
