@@ -1,15 +1,24 @@
 import { useEffect, useState } from 'react';
 import { AnimatedSuperhero } from './components/AnimatedSuperhero';
+import { ArchitectureCubeStage } from './components/ArchitectureCubeStage';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { ContactModal } from './components/ContactModal';
+import { CrystalCube3D } from './components/CrystalCube3D';
 import { HangingLampSwitch } from './components/HangingLampSwitch';
 import { Header } from './components/Header';
 import { TechStackSection } from './components/TechStackSection';
-import { CASE_STUDIES, EXPERTISE_ITEMS, PROFILE } from './data/portfolio';
+import {
+  ARCHITECTURE_PILLARS,
+  CASE_STUDIES,
+  EXPERTISE_ITEMS,
+  PROFILE,
+  TECH_SPEC_SECTIONS,
+} from './data/portfolio';
 
 export default function App() {
   const [selectedCaseStudyId, setSelectedCaseStudyId] = useState<string | null>(null);
   const [expandedExpertiseId, setExpandedExpertiseId] = useState<string | null>(null);
+  const [techSpecOpen, setTechSpecOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
@@ -68,12 +77,35 @@ export default function App() {
                 {PROFILE.heroSummary}
               </p>
 
-              <div className="pt-sm">
+              <div className="pt-sm flex flex-wrap items-center gap-lg w-full">
                 <a
                   href="#kontak"
                   className="inline-flex items-center justify-center gap-sm px-lg py-md rounded-[8px] bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap"
                 >
                   {PROFILE.ctaLabel}
+                </a>
+
+                <a
+                  href="#arsitektur"
+                  className="group inline-flex items-center gap-md px-md py-sm rounded-[8px] bg-surface-container border border-outline text-on-surface transition-[transform,border-color,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-surface hover:border-primary hover:shadow-[0_10px_24px_-10px_rgba(30,36,32,0.14)] dark:hover:shadow-[0_10px_24px_-10px_rgba(0,0,0,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <div className="shrink-0 -my-2 -ml-1">
+                    <CrystalCube3D explodeProgress={0} size={56} />
+                  </div>
+                  <div className="flex flex-col gap-xs pr-xs">
+                    <span className="font-label text-label-sm text-primary-text">
+                      Sistem Arsitektur 4-Lapisan
+                    </span>
+                    <span className="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
+                      <span>Scroll untuk bedah arsitektur</span>
+                      <span
+                        className="material-symbols-outlined text-body-md transition-transform duration-200 group-hover:translate-y-0.5"
+                        aria-hidden="true"
+                      >
+                        arrow_downward
+                      </span>
+                    </span>
+                  </div>
                 </a>
               </div>
             </div>
@@ -170,81 +202,151 @@ export default function App() {
           </div>
         </section>
 
-        {/* Bagian Proyek & Pencapaian */}
+        {/* Bagian Tech Lead & Systems Architecture */}
         <section
-          id="proyek"
+          id="arsitektur"
           className="max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant"
         >
           <div className="flex flex-col gap-2xl">
             <div className="flex flex-col gap-sm max-w-5xl">
               <h2 className="font-headline text-headline-lg text-on-surface text-balance">
-                Proyek &amp; Pencapaian
+                Tech Lead &amp; Systems Architecture
               </h2>
               <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                Inisiatif strategis yang menghasilkan peningkatan keandalan sistem, kecepatan rilis, dan retensi talenta.
+                Memimpin eksekusi teknis, menyatukan alur bisnis dan ERP, serta merancang infrastruktur yang ringan dan efisien.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch gap-lg">
-              {CASE_STUDIES.map((study) => (
-                <article
-                  key={study.id}
-                  onClick={() => setSelectedCaseStudyId(study.id)}
-                  className="group cursor-pointer h-full flex flex-col justify-between gap-lg p-xl rounded-md bg-surface-container border border-outline transition-[transform,box-shadow,border-color,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:translate-y-0 hover:border-primary hover:bg-surface hover:shadow-[0_12px_28px_-10px_rgba(30,36,32,0.14)] dark:hover:shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] active:shadow-sm"
+            {/* Scroll-Driven Exploding 3D Crystal Cube Stage */}
+            <ArchitectureCubeStage />
+
+            {/* 2-Column Grid di Desktop: Kiri Core Pillars, Kanan Highlight Case Studies */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+              {/* Kolom Kiri: Blok A — Core Pillars */}
+              <div className="flex flex-col gap-lg">
+                <h3 className="font-headline text-headline-md text-on-surface">
+                  Core Pillars
+                </h3>
+
+                <div className="flex flex-col gap-lg">
+                  {ARCHITECTURE_PILLARS.map((pillar) => (
+                    <article
+                      key={pillar.id}
+                      className="group flex flex-col gap-md p-xl rounded-md bg-surface-container border border-outline transition-[transform,box-shadow,border-color,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-primary hover:bg-surface hover:shadow-[0_12px_28px_-10px_rgba(30,36,32,0.14)] dark:hover:shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)]"
+                    >
+                      <header className="flex items-center gap-md">
+                        <div className="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-[8px] bg-surface border border-outline text-primary-text transition-[transform,background-color,color,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary">
+                          <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                            {pillar.icon}
+                          </span>
+                        </div>
+                        <h4 className="font-title text-title-lg text-on-surface text-balance transition-colors duration-200 group-hover:text-primary-text">
+                          {pillar.title}
+                        </h4>
+                      </header>
+                      <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                        {pillar.description}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* Kolom Kanan: Blok B — Highlight Case Studies */}
+              <div className="flex flex-col gap-lg">
+                <h3 className="font-headline text-headline-md text-on-surface">
+                  Highlight Case Studies
+                </h3>
+
+                <div className="flex flex-col gap-md">
+                  {CASE_STUDIES.map((study) => (
+                    <article
+                      key={study.id}
+                      onClick={() => setSelectedCaseStudyId(study.id)}
+                      className="group cursor-pointer flex flex-col gap-sm p-lg rounded-md bg-surface-container border border-outline transition-[transform,box-shadow,border-color,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:translate-y-0 hover:border-primary hover:bg-surface hover:shadow-[0_12px_28px_-10px_rgba(30,36,32,0.14)] dark:hover:shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] active:shadow-sm"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-sm">
+                        <h4 className="font-title text-title-lg text-on-surface text-balance">
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setSelectedCaseStudyId(study.id);
+                            }}
+                            className="text-left transition-colors duration-200 group-hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm"
+                          >
+                            {study.title}
+                          </button>
+                        </h4>
+                        <span className="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface transition-colors duration-200 group-hover:border-primary/50 whitespace-nowrap">
+                          {study.badge}
+                        </span>
+                      </div>
+                      <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                        {study.summary}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* CTA di Akhir Section */}
+            <div className="flex flex-col gap-lg pt-md">
+              <div className="flex flex-wrap items-center gap-md">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCaseStudyId(CASE_STUDIES[0].id)}
+                  className="inline-flex items-center justify-center gap-sm px-lg py-md rounded-[8px] bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap"
+                >
+                  <span>Lihat Detail Studi Kasus</span>
+                </button>
+
+                <button
+                  id="tech-spec-toggle"
+                  type="button"
+                  aria-expanded={techSpecOpen}
+                  aria-controls="tech-spec-preview"
+                  onClick={() => setTechSpecOpen((prev) => !prev)}
+                  className="inline-flex items-center justify-center gap-sm px-lg py-md rounded-[8px] bg-surface border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap"
+                >
+                  <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                    description
+                  </span>
+                  <span>Contoh Struktur Tech Spec</span>
+                </button>
+              </div>
+
+              {/* Cuplikan Ringkas Struktur Tech Spec (Progressive Disclosure) */}
+              {techSpecOpen && (
+                <div
+                  id="tech-spec-preview"
+                  className="p-xl rounded-md bg-surface-container border border-outline"
                 >
                   <div className="flex flex-col gap-md">
-                    <header className="flex flex-col gap-xs">
-                      <p className="font-body text-body-sm text-on-surface-variant">
-                        {study.role}
-                      </p>
-                      <h3 className="font-title text-title-lg text-on-surface text-balance">
-                        <button
-                          type="button"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            setSelectedCaseStudyId(study.id);
-                          }}
-                          className="text-left transition-colors duration-200 group-hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm"
-                        >
-                          {study.title}
-                        </button>
-                      </h3>
-                    </header>
-                    <p className="font-body text-body-md text-on-surface-variant text-pretty tabular-nums">
-                      {study.summary}
-                    </p>
-                  </div>
-
-                  <footer className="flex flex-col gap-md pt-md border-t border-outline-variant">
-                    <div className="flex flex-wrap items-center gap-sm">
-                      {study.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface transition-colors duration-200 group-hover:border-primary/50"
-                        >
-                          {tag}
-                        </span>
+                    <div className="flex flex-wrap items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+                      <h4 className="font-title text-title-lg text-on-surface">
+                        Template Ringkas: Technical Specification &amp; Estimasi
+                      </h4>
+                      <span className="font-label text-label-sm text-on-surface-variant">
+                        AI-Assisted Planning
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
+                      {TECH_SPEC_SECTIONS.map((spec) => (
+                        <div key={spec.title} className="flex flex-col gap-xs">
+                          <span className="font-label text-label-sm text-on-surface">
+                            {spec.title}
+                          </span>
+                          <p className="font-body text-body-sm text-on-surface-variant text-pretty tabular-nums">
+                            {spec.description}
+                          </p>
+                        </div>
                       ))}
                     </div>
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setSelectedCaseStudyId(study.id);
-                      }}
-                      className="inline-flex items-center gap-xs font-label text-label-sm text-primary-text hover:opacity-80 transition-opacity duration-200 self-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm"
-                    >
-                      <span>Lihat Detail Studi Kasus</span>
-                      <span
-                        className="material-symbols-outlined text-body-md transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-                        aria-hidden="true"
-                      >
-                        arrow_forward
-                      </span>
-                    </button>
-                  </footer>
-                </article>
-              ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>

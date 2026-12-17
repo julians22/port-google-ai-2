@@ -6,6 +6,13 @@ export interface ExpertiseItem {
   focusAreas: string[];
 }
 
+export interface ArchitecturePillar {
+  id: string;
+  icon: 'terminal' | 'cloud_done';
+  title: string;
+  description: string;
+}
+
 export interface CaseStudyMetric {
   label: string;
   value: string;
@@ -16,6 +23,7 @@ export interface CaseStudy {
   role: string;
   title: string;
   summary: string;
+  badge: string;
   tags: string[];
   period: string;
   organizationScale: string;
@@ -23,6 +31,11 @@ export interface CaseStudy {
   approach: string[];
   metrics: CaseStudyMetric[];
   stack: string[];
+}
+
+export interface TechSpecSection {
+  title: string;
+  description: string;
 }
 
 export const PROFILE = {
@@ -76,74 +89,112 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
   },
 ];
 
+export const ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
+  {
+    id: 'technical-leadership-automation',
+    icon: 'terminal',
+    title: 'Technical Leadership & Workflow Automation',
+    description:
+      'Memimpin tim engineering dalam penyusunan technical specification, estimasi man-hours, dan timeline proyek, sekaligus mengotomatiskan fase perencanaan serta dokumen teknis dengan custom AI skills.',
+  },
+  {
+    id: 'lean-cloud-cicd',
+    icon: 'cloud_done',
+    title: 'Lean Cloud & CI/CD Architecture',
+    description:
+      'Menekan biaya egress dan beban server VPS melalui penyimpanan media Cloudflare R2 (Image Transformations), memindahkan build asset ke runner GitHub Actions, serta mengelola deployment kontainer (Podman/Docker) dan POC penyimpanan on-premise.',
+  },
+];
+
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'core-banking-modernization',
-    role: 'Head of Programming & Lead Architect',
-    title: 'Modernisasi Platform Core Banking',
+    id: 'custom-shirt-erp-ecommerce',
+    role: 'Tech Lead & Systems Architect',
+    title: 'Custom Shirt Order & Integrated E-Commerce',
     summary:
-      'Memimpin migrasi 18 layanan monolitik ke arsitektur event-driven, memangkas latensi transaksi hingga 42% dan menjaga SLA produksi 99,98%.',
-    tags: ['Distributed Systems', 'FinTech'],
+      'Sistem pemesanan baju custom dengan print form dan reporting yang terhubung ke E-Commerce untuk menyatukan data pelanggan serta sinkronisasi transaksi ke Accurate.',
+    badge: 'ERP Sync • E-Commerce',
+    tags: ['ERP Sync', 'E-Commerce'],
     period: '2024 — 2025',
-    organizationScale: '28 Engineer · 4 Skuad Lintas Fungsi',
+    organizationScale: 'Tim Full-Stack & Integrasi ERP',
     challenge:
-      'Arsitektur monolitik warisan mengalami bottleneck saat beban transaksi puncak harian meningkat, menyebabkan antrean sinkronisasi yang panjang dan risiko downtime saat rilis pembaruan fitur regulasi.',
+      'Alur pemesanan baju custom sebelumnya berjalan terpisah dari kanal e-commerce dan pencatatan akuntansi Accurate, menyebabkan duplikasi input data pelanggan, selisih stok varian, dan lambatnya rekap laporan produksi.',
     approach: [
-      'Menerapkan pola Strangler Fig untuk memisahkan 18 modul domain kritis secara bertahap tanpa menghentikan operasional produksi.',
-      'Membangun tulang punggung event-streaming idempoten dengan dead-letter recovery dan rekonsiliasi ledger otomatis.',
-      'Menetapkan kontrak API terstandar serta pengujian chaos terotomasi sebelum pemotongan trafik produksi.',
+      'Merancang modul custom order terpusat dengan print form produksi otomatis dan generator laporan operasional harian.',
+      'Menghubungkan data pelanggan dan riwayat pesanan antara platform e-commerce dan sistem order internal secara real-time.',
+      'Membangun pipeline sinkronisasi transaksi idempoten menuju Accurate ERP lengkap dengan log rekonsiliasi dan retry otomatis.',
     ],
     metrics: [
-      { label: 'Penurunan Latensi p95', value: '-42%' },
-      { label: 'Ketersediaan SLA Produksi', value: '99,98%' },
-      { label: 'Layanan Dimigrasi', value: '18 Layanan' },
+      { label: 'Sinkronisasi Data Pelanggan', value: 'Terpadu' },
+      { label: 'Integrasi Pembukuan', value: 'Accurate ERP' },
+      { label: 'Otomatisasi Print & Report', value: '100%' },
     ],
-    stack: ['Go', 'Kafka', 'PostgreSQL', 'Kubernetes', 'OpenTelemetry'],
+    stack: ['Laravel', 'REST API', 'Accurate Integration', 'PostgreSQL', 'Reporting Engine'],
   },
   {
-    id: 'cicd-devsecops-automation',
-    role: 'Engineering Director',
-    title: 'Otomatisasi Pipeline CI/CD & DevSecOps',
+    id: 'temanpiaraan',
+    role: 'Lead Architect & Full-Stack Lead',
+    title: 'TemanPiaraan',
     summary:
-      'Merombak alur pengujian otomatis dan deployment terpadu untuk 12 skuad produk, meningkatkan frekuensi rilis hingga 3,2x per minggu.',
-    tags: ['Platform Engineering', 'DevSecOps'],
-    period: '2023 — 2024',
-    organizationScale: '12 Skuad Produk · 45+ Kontributor Aktif',
+      'Direktori dan aplikasi web berbasis Laravel 11, Filament v4, SQLite, Next.js, dan Leaflet yang dilengkapi Google OAuth/One Tap serta optimasi SEO.',
+    badge: 'Laravel • Next.js • R2',
+    tags: ['Laravel', 'Next.js', 'R2'],
+    period: '2024 — 2025',
+    organizationScale: 'Arsitektur Ringan & Multi-Surface',
     challenge:
-      'Proses rilis sebelumnya bergantung pada verifikasi manual lintas tim QA dan operasi, mengakibatkan lead time perubahan mencapai 11 hari dan tingginya tingkat rollback pasca-rilis.',
+      'Kebutuhan membangun platform direktori layanan hewan peliharaan yang cepat diindeks mesin pencari, ringan biaya operasional server, dan mudah dikelola oleh tim konten maupun mitra direktori.',
     approach: [
-      'Merancang internal developer platform dengan template pipeline standar, pemindaian SAST/DAST otomatis, dan verifikasi kontrak layanan.',
-      'Mengimplementasikan canary deployment progresif yang terhubung langsung dengan metrik kesalahan real-time untuk rollback otomatis.',
-      'Menyediakan metrik DORA mingguan di level skuad untuk mengidentifikasi hambatan code review dan stabilitas pengujian.',
+      'Membangun backend API dan panel admin operasional menggunakan Laravel 11, Filament v4, serta database SQLite yang efisien.',
+      'Mengimplementasikan frontend Next.js dengan peta interaktif Leaflet, autentikasi instan Google OAuth/One Tap, serta metadata SEO terstruktur.',
+      'Mengalihkan penyimpanan aset gambar ke Cloudflare R2 dengan transformasi gambar di edge untuk menekan egress dan beban VPS.',
     ],
     metrics: [
-      { label: 'Peningkatan Frekuensi Rilis', value: '3,2x / mgg' },
-      { label: 'Penurunan Change Failure Rate', value: '-61%' },
-      { label: 'Skuad Terintegrasi', value: '12 Skuad' },
+      { label: 'Autentikasi Pengguna', value: 'Google One Tap' },
+      { label: 'Penyimpanan Media', value: 'Cloudflare R2' },
+      { label: 'Peta & Direktori', value: 'Leaflet + SSR' },
     ],
-    stack: ['GitHub Actions', 'ArgoCD', 'Terraform', 'SonarQube', 'Prometheus'],
+    stack: ['Laravel 11', 'Filament v4', 'SQLite', 'Next.js', 'Leaflet', 'Cloudflare R2'],
   },
   {
-    id: 'org-restructuring-scalability',
-    role: 'Head of Programming Dept.',
-    title: 'Restrukturisasi Organisasi & Skalabilitas Tim',
+    id: 'caffino-wink-indonesia',
+    role: 'Tech Lead & Release Manager',
+    title: 'Caffino Capsule & Wink Indonesia',
     summary:
-      'Membentuk kerangka jenjang karier teknis dan program onboarding 30 hari bagi 60+ engineer, menurunkan tingkat turnover tahunan sebesar 28%.',
-    tags: ['Engineering Leadership', 'Org Design'],
-    period: '2022 — 2025',
-    organizationScale: '60+ Engineer · Jalur IC & Management',
+      'Pengembangan landing page kampanye responsif dan CMS kustom berbasis Laravel 11 dengan alur staging hingga production yang terstruktur.',
+    badge: 'Laravel CMS • CI/CD',
+    tags: ['Laravel CMS', 'CI/CD'],
+    period: '2024',
+    organizationScale: 'Tim Web Engineering & Campaign Delivery',
     challenge:
-      'Pertumbuhan tim yang cepat menciptakan ketimpangan ekspektasi kompetensi, kejelasan promosi jalur kontributor individual (Staff/Principal), serta lamanya waktu adaptasi engineer baru.',
+      'Tim kampanye pemasaran membutuhkan peluncuran landing page responsif dengan pembaruan konten dinamis yang cepat tanpa risiko regresi saat rilis ke server produksi.',
     approach: [
-      'Menyusun matriks kompetensi dua jalur (Individual Contributor dan Engineering Management) dari tingkat Junior hingga Principal Engineer.',
-      'Meluncurkan kurikulum onboarding 30 hari terstruktur dengan buddy system, arsitektur walkthrough, dan target kontribusi produksi minggu pertama.',
-      'Membangun forum Architecture Decision Record (ADR) terbuka dan sesi mentoring lintas senioritas setiap dua minggu.',
+      'Mengembangkan landing page kampanye berperforma tinggi yang responsif di perangkat mobile maupun desktop.',
+      'Menyusun CMS kustom berbasis Laravel 11 agar tim non-teknis dapat memperbarui aset dan materi kampanye secara mandiri.',
+      'Menerapkan pipeline build asset di GitHub Actions dan alur deployment terstruktur dari staging hingga production menggunakan kontainer.',
     ],
     metrics: [
-      { label: 'Penurunan Turnover Tahunan', value: '-28%' },
-      { label: 'Durasi Onboarding Produktif', value: '30 Hari' },
-      { label: 'Cakupan Departemen', value: '60+ Engineer' },
+      { label: 'Pipeline Build & Deploy', value: 'GitHub Actions' },
+      { label: 'Alur Rilis Lingkungan', value: 'Staging -> Prod' },
+      { label: 'Fondasi CMS', value: 'Laravel 11' },
     ],
-    stack: ['Team Topologies', 'ADR Governance', 'DORA Framework', '360 Calibration'],
+    stack: ['Laravel 11', 'Custom CMS', 'GitHub Actions', 'Podman / Docker', 'Tailwind CSS'],
+  },
+];
+
+export const TECH_SPEC_SECTIONS: TechSpecSection[] = [
+  {
+    title: '1. Konteks & Ruang Lingkup',
+    description:
+      'Pemetaan alur bisnis, integrasi ERP/API, serta batasan non-fungsional (SLA & keamanan).',
+  },
+  {
+    title: '2. Arsitektur & Skema Data',
+    description:
+      'Diagram alur data, kontrak endpoint, strategi caching, dan penyimpanan media R2.',
+  },
+  {
+    title: '3. Breakdown Man-Hours',
+    description:
+      'Rincian tugas per modul (BE/FE/QA), estimasi jam kerja, buffer risiko 15%, dan milestone rilis.',
   },
 ];

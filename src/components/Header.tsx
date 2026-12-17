@@ -5,7 +5,7 @@ const NAV_LINKS = [
   { href: '#tentang', label: 'Tentang' },
   { href: '#tech-stack', label: 'Tech Stack' },
   { href: '#keahlian', label: 'Keahlian' },
-  { href: '#proyek', label: 'Proyek' },
+  { href: '#arsitektur', label: 'Arsitektur' },
   { href: '#kontak', label: 'Kontak' },
 ] as const;
 
