@@ -2,19 +2,20 @@ import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
 
 const NAV_LINKS = [
-  { href: '#tentang', label: 'Tentang' },
-  { href: '#tech-stack', label: 'Tech Stack' },
-  { href: '#keahlian', label: 'Keahlian' },
-  { href: '#arsitektur', label: 'Arsitektur' },
-  { href: '#kontak', label: 'Kontak' },
+  { id: 'tech-stack', href: '#tech-stack', label: 'Tech Stack' },
+  { id: 'keahlian', href: '#keahlian', label: 'Keahlian' },
+  { id: 'pengalaman', href: '#pengalaman', label: 'Pengalaman' },
+  { id: 'arsitektur', href: '#arsitektur', label: 'Arsitektur' },
+  { id: 'kontak', href: '#kontak', label: 'Kontak' },
 ] as const;
 
 interface HeaderProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  activeSection: string;
 }
 
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header({ theme, onToggleTheme, activeSection }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isDark = theme === 'dark';
 
@@ -32,11 +33,11 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="w-full bg-surface border-b border-outline-variant transition-colors duration-300 ease-out">
-      <div className="max-w-6xl mx-auto px-lg md:px-2xl py-lg flex items-center justify-between gap-md">
+    <header className="sticky top-0 z-40 w-full bg-surface/92 backdrop-blur-md border-b border-outline-variant transition-colors duration-300 ease-out">
+      <div className="max-w-6xl mx-auto px-lg md:px-2xl py-md flex items-center justify-between gap-md">
         <a
           href="#tentang"
-          aria-label={PROFILE.name}
+          aria-label={`${PROFILE.name} — Kembali ke atas`}
           className="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm"
         >
           <img
@@ -47,16 +48,30 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           />
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-xl">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-lg lg:gap-xl">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative py-xs font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm ${
+                  isActive
+                    ? 'text-primary-text'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                <span>{link.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-primary transition-transform duration-200 origin-center ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-sm shrink-0">
@@ -95,17 +110,30 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           aria-label="Navigasi mobile"
           className="md:hidden border-t border-outline-variant bg-surface px-lg py-md"
         >
-          <div className="flex flex-col gap-md">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-xs whitespace-nowrap"
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="flex flex-col gap-xs">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between px-sm py-sm rounded-[8px] font-label text-label-lg whitespace-nowrap transition-colors ${
+                    isActive
+                      ? 'bg-surface-container text-primary-text'
+                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span className="font-mono text-label-sm text-primary-text" aria-hidden="true">
+                      ·
+                    </span>
+                  )}
+                </a>
+              );
+            })}
           </div>
         </nav>
       )}

@@ -1,9 +1,19 @@
 export interface ExpertiseItem {
   id: string;
-  icon: 'architecture' | 'groups' | 'speed';
+  icon: 'analytics' | 'terminal' | 'groups';
   title: string;
   description: string;
   focusAreas: string[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  role: string;
+  scope: string;
+  summary: string;
+  highlights: string[];
+  skills?: string;
 }
 
 export interface ArchitecturePillar {
@@ -41,51 +51,103 @@ export interface TechSpecSection {
 export const PROFILE = {
   initials: 'DA',
   name: 'Dean Abner Julian',
-  role: 'Head of Programming Dept.',
+  role: 'Head of Programming & Full-Stack Developer',
   location: 'Jakarta, Indonesia',
   email: 'dabnerjulian@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/deanabner/',
   heroSummary:
-    'Memimpin departemen pemrograman beranggotakan 60+ engineer dalam merancang dan mengoperasikan sistem perangkat lunak berskala enterprise. Berfokus pada arsitektur terdistribusi yang andal, efisiensi siklus pengiriman produk, serta pengembangan kultur rekayasa yang disiplin dan kolaboratif.',
+    'Head of Programming & Full-Stack Developer dengan fokus pada analisis kebutuhan sistem, pengembangan aplikasi web, dan pengaturan alur kerja tim. Terbiasa menangani proyek dari perancangan teknis hingga deployment yang efisien.',
   ctaLabel: 'Diskusikan Kolaborasi',
 };
 
 export const EXPERTISE_ITEMS: ExpertiseItem[] = [
   {
-    id: 'architecture',
-    icon: 'architecture',
-    title: 'Arsitektur Sistem & Skalabilitas',
+    id: 'analisa',
+    icon: 'analytics',
+    title: '1. Analisa',
     description:
-      'Merancang sistem terdistribusi dan infrastruktur cloud-native yang tangguh untuk menangani jutaan transaksi harian dengan latensi rendah.',
+      'Membedah kebutuhan bisnis, alur data, dan skema sistem sebelum menulis kode—termasuk pemetaan integrasi, technical spec, dan estimasi man-hours yang realistis.',
     focusAreas: [
-      'Event-Driven & Domain-Driven Design',
-      'High-Availability & Multi-Region Resilience',
-      'Observability & Distributed Tracing',
+      'Pemetaan alur proses bisnis dan kebutuhan fitur sebelum masuk ke tahap coding',
+      'Perancangan skema data dan alur integrasi antar-sistem atau aplikasi pihak ketiga',
+      'Penyusunan technical specification dan estimasi man-hours yang terukur',
     ],
   },
   {
-    id: 'leadership',
+    id: 'implementasi',
+    icon: 'terminal',
+    title: '2. Implementasi',
+    description:
+      'Membangun aplikasi end-to-end serta infrastruktur yang efisien dan ringan—mulai dari fitur bisnis, integrasi sistem, hingga deployment dan otomasi build.',
+    focusAreas: [
+      'Pengembangan fitur aplikasi web dan alur transaksi end-to-end',
+      'Integrasi sistem eksternal, pelaporan, dan fitur operasional pendukung',
+      'Penyiapan deployment, CI/CD, dan optimasi aset agar server tetap ringan',
+    ],
+  },
+  {
+    id: 'management',
     icon: 'groups',
-    title: 'Kepemimpinan & Kultur Engineering',
+    title: '3. Management',
     description:
-      'Membangun tim lintas fungsi dengan standar code review yang ketat, jalur karier teknis yang jelas, serta program mentoring berkelanjutan.',
+      'Mengawal alur kerja tim engineering, pembagian tugas, dan timeline rilis agar proyek tetap terarah tanpa bottleneck maupun pemborosan waktu.',
     focusAreas: [
-      'Engineering Career Ladder & Calibration',
-      'Structured Architecture Review Board (ARB)',
-      'Cross-Squad Autonomy & Psychological Safety',
+      'Penyusunan timeline pengerjaan dan pembagian tugas tim engineering',
+      'Pemantauan progres, bottleneck, dan kesiapan rilis proyek',
+      'Penyelarasan alur kerja teknis dengan kebutuhan tim dan target waktu',
+    ],
+  },
+];
+
+export const EXPERIENCE_ITEMS: ExperienceItem[] = [
+  {
+    id: 'head-of-web-programming-designcub3',
+    period: 'Sep 2022 — Saat ini · 4 thn 4 bln',
+    role: 'Head of Web Programming / Full-Stack Developer',
+    scope: 'designcub3',
+    summary:
+      'Memimpin departemen Web Development di designcub3 dengan fokus pada perancangan arsitektur sistem, pengembangan full-stack, infrastruktur DevOps, serta manajemen alur kerja tim untuk berbagai proyek klien agensi.',
+    highlights: [
+      'Kepemimpinan Departemen & SOP: Memimpin, membimbing, dan mengelola tim programming—mulai dari penyusunan spesifikasi teknis, estimasi timeline proyek, code review, hingga otomatisasi SOP internal. Mengadakan workshop internal untuk mempercepat alur kerja pembuatan website menggunakan teknologi AI modern.',
+      'Arsitektur & Pengembangan Full-Stack: Merancang dan membangun aplikasi web yang scalable, website perusahaan, dan platform e-commerce menggunakan PHP (7.4–8.4), Laravel (10 & 11), Filament (v4/v5), Livewire, Inertia.js, Vue.js, Next.js, Tailwind CSS v4, dan Alpine.js.',
+      'Integrasi Pihak Ketiga & ERP: Mengembangkan ekosistem bisnis kustom dengan mengintegrasikan payment gateway (Midtrans), API logistik/pengiriman (Biteship), serta sinkronisasi akuntansi/ERP (Accurate).',
+      'DevOps, Cloud & Infrastruktur Edge: Mengelola server Linux/Ubuntu, reverse proxy Nginx, kontainerisasi Docker/Podman, serta pipeline CI/CD otomatis (GitHub Actions / GitLab CI/CD). Mengoptimalkan performa dan penyimpanan menggunakan Cloudflare Workers, R2 Object Storage, Image Transformations, dan AWS CloudFront.',
+      'Technical SEO & Analytics: Melakukan audit technical SEO serta mengimplementasikan Google Search Console (GSC), Google Analytics 4 (GA4), dan Google Tag Manager (GTM) untuk memastikan performa dan standar konversi website klien.',
+    ],
+    skills:
+      'Laravel · Full-Stack Development · System Architecture · Docker · Cloudflare Workers · CI/CD · Nginx · Technical Leadership · API Integration · Tailwind CSS',
+  },
+  {
+    id: 'junior-web-developer-designcub3',
+    period: 'Mar 2020 — Agt 2022 · 2 thn 6 bln',
+    role: 'Junior Web Developer',
+    scope: 'designcub3',
+    summary:
+      'Membangun website klien responsif dari desain UI/UX hingga deployment produksi dengan ekosistem PHP/Laravel dan frontend modern.',
+    highlights: [
+      'Menerjemahkan desain UI/UX menjadi website yang responsif dan siap produksi menggunakan framework frontend modern (termasuk Vue.js) serta ekosistem PHP/Laravel.',
+      'Menangani perancangan serta pengelolaan database (MySQL/MariaDB) dan integrasi API pihak ketiga.',
+      'Mengelola deployment website, lingkungan staging, dan pemeliharaan rutin pada VPS serta penyedia hosting WHM/cPanel.',
+      'Berkolaborasi erat dengan tim desainer dan project manager untuk memastikan ketepatan waktu rilis dan kompatibilitas lintas browser.',
     ],
   },
   {
-    id: 'strategy',
-    icon: 'speed',
-    title: 'Strategi Teknis & Pengiriman',
-    description:
-      'Menyelaraskan peta jalan teknologi dengan target bisnis, mengotomatiskan alur CI/CD, dan menekan utang teknis secara terukur.',
-    focusAreas: [
-      'DORA Metrics & Delivery Predictability',
-      'Automated Quality Gates & DevSecOps',
-      'Technical Debt Budgeting & Modernization',
-    ],
+    id: 'freelance-web-developer',
+    period: 'Jan 2018 — Des 2021 · 4 thn',
+    role: 'Freelance Web Developer',
+    scope: 'Independen',
+    summary:
+      'Merancang, mengembangkan, dan melakukan deployment website serta aplikasi web kustom untuk berbagai klien secara end-to-end—mulai dari pengumpulan kebutuhan, pengembangan frontend/backend, pengaturan database, hingga deployment ke hosting.',
+    highlights: [],
+  },
+  {
+    id: 'programmer-internship-centratama',
+    period: 'Des 2019 — Feb 2020 · 3 bln',
+    role: 'Programmer Internship',
+    scope: 'Centratama Group',
+    summary:
+      'Membantu tim engineering dalam mengembangkan, menguji, dan melakukan debugging aplikasi berbasis web internal sambil mempelajari alur kerja pengembangan perangkat lunak tingkat perusahaan dan praktik terbaik version control.',
+    highlights: [],
   },
 ];
 
@@ -113,7 +175,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'Custom Shirt Order & Integrated E-Commerce',
     summary:
       'Sistem pemesanan baju custom dengan print form dan reporting yang terhubung ke E-Commerce untuk menyatukan data pelanggan serta sinkronisasi transaksi ke Accurate.',
-    badge: 'ERP Sync • E-Commerce',
+    badge: 'ERP Sync · E-Commerce',
     tags: ['ERP Sync', 'E-Commerce'],
     period: '2024 — 2025',
     organizationScale: 'Tim Full-Stack & Integrasi ERP',
@@ -129,7 +191,31 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: 'Integrasi Pembukuan', value: 'Accurate ERP' },
       { label: 'Otomatisasi Print & Report', value: '100%' },
     ],
-    stack: ['Laravel', 'REST API', 'Accurate Integration', 'PostgreSQL', 'Reporting Engine'],
+    stack: ['PHP 8.3', 'Laravel', 'REST API', 'Accurate Integration', 'MySQL', 'Reporting Engine'],
+  },
+  {
+    id: 'omnichannel-checkout-logistics',
+    role: 'Head of Programming & Full-Stack Architect',
+    title: 'Omnichannel Checkout & Logistics Automation',
+    summary:
+      'Arsitektur transaksi end-to-end yang menghubungkan pembayaran Midtrans, kalkulasi ongkir dan pelacakan Biteship, serta rekonsiliasi invoice otomatis.',
+    badge: 'Midtrans · Biteship · Laravel',
+    tags: ['Midtrans', 'Biteship', 'Laravel'],
+    period: '2024 — 2025',
+    organizationScale: 'Platform Transaksi & Operasional Gudang',
+    challenge:
+      'Tim operasional kesulitan mencocokkan status pembayaran, nomor resi pengiriman multi-kurir, dan pencatatan piutang karena proses verifikasi masih melibatkan input manual lintas dashboard.',
+    approach: [
+      'Mengimplementasikan webhook listener idempoten untuk Midtrans guna memperbarui status order secara instan tanpa double-posting.',
+      'Mengintegrasikan API Biteship untuk perbandingan tarif otomatis, pemesanan kurir pickup, dan pelacakan resi langsung di admin Filament.',
+      'Menyiapkan audit log transaksi serta pemantauan konversi checkout melalui Google Analytics 4 dan Google Tag Manager.',
+    ],
+    metrics: [
+      { label: 'Payment Gateway', value: 'Midtrans' },
+      { label: 'Otomasi Kurir & Resi', value: 'Biteship API' },
+      { label: 'Tracking Konversi', value: 'GA4 + GTM' },
+    ],
+    stack: ['PHP 8.4', 'Laravel 11', 'Filament v5', 'Midtrans', 'Biteship', 'MariaDB'],
   },
   {
     id: 'temanpiaraan',
@@ -137,7 +223,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'TemanPiaraan',
     summary:
       'Direktori dan aplikasi web berbasis Laravel 11, Filament v4, SQLite, Next.js, dan Leaflet yang dilengkapi Google OAuth/One Tap serta optimasi SEO.',
-    badge: 'Laravel • Next.js • R2',
+    badge: 'Laravel · Next.js · R2',
     tags: ['Laravel', 'Next.js', 'R2'],
     period: '2024 — 2025',
     organizationScale: 'Arsitektur Ringan & Multi-Surface',
@@ -156,12 +242,36 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ['Laravel 11', 'Filament v4', 'SQLite', 'Next.js', 'Leaflet', 'Cloudflare R2'],
   },
   {
+    id: 'interactive-3d-hls-pipeline',
+    role: 'Systems Architect & Full-Stack Developer',
+    title: 'Interactive 3D Showcase & HLS Media Pipeline',
+    summary:
+      'Aplikasi showcase produk berbasis Three.js (GLB/Draco) yang didukung pipeline kompresi gambar pngquant, streaming video HLS (.m3u8) FFmpeg, dan CDN edge.',
+    badge: 'Three.js · FFmpeg · CloudFront',
+    tags: ['Three.js', 'FFmpeg', 'CloudFront'],
+    period: '2024',
+    organizationScale: 'Web Interaktif & Distribusi Media',
+    challenge:
+      'Aset visual resolusi tinggi, model 3D, dan video demo produk berukuran besar sering memperlambat loading halaman pada koneksi mobile dan membebani bandwidth VPS.',
+    approach: [
+      'Mengoptimalkan model 3D Three.js menggunakan kompresi GLB/Draco dan lazy asset loading pada frontend Vue.js / Next.js.',
+      'Membangun pipeline otomasi media dengan FFmpeg untuk segmentasi video HLS (.m3u8) serta pngquant untuk kompresi gambar ringan.',
+      'Mendistribusikan seluruh media melalui Cloudflare R2 Workers dan AWS CloudFront agar server aplikasi tetap ringan.',
+    ],
+    metrics: [
+      { label: 'Format Aset 3D', value: 'GLB + Draco' },
+      { label: 'Video Streaming', value: 'FFmpeg HLS' },
+      { label: 'Pengiriman Edge', value: 'R2 & CloudFront' },
+    ],
+    stack: ['Three.js', 'Vue.js', 'FFmpeg', 'pngquant', 'Cloudflare Workers', 'AWS CloudFront'],
+  },
+  {
     id: 'caffino-wink-indonesia',
     role: 'Tech Lead & Release Manager',
     title: 'Caffino Capsule & Wink Indonesia',
     summary:
       'Pengembangan landing page kampanye responsif dan CMS kustom berbasis Laravel 11 dengan alur staging hingga production yang terstruktur.',
-    badge: 'Laravel CMS • CI/CD',
+    badge: 'Laravel CMS · CI/CD',
     tags: ['Laravel CMS', 'CI/CD'],
     period: '2024',
     organizationScale: 'Tim Web Engineering & Campaign Delivery',

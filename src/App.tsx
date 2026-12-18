@@ -10,16 +10,27 @@ import { TechStackSection } from './components/TechStackSection';
 import {
   ARCHITECTURE_PILLARS,
   CASE_STUDIES,
+  EXPERIENCE_ITEMS,
   EXPERTISE_ITEMS,
   PROFILE,
   TECH_SPEC_SECTIONS,
 } from './data/portfolio';
+
+const SECTION_IDS = [
+  'tentang',
+  'tech-stack',
+  'keahlian',
+  'pengalaman',
+  'arsitektur',
+  'kontak',
+] as const;
 
 export default function App() {
   const [selectedCaseStudyId, setSelectedCaseStudyId] = useState<string | null>(null);
   const [expandedExpertiseId, setExpandedExpertiseId] = useState<string | null>(null);
   const [techSpecOpen, setTechSpecOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('tentang');
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
       return 'dark';
@@ -37,6 +48,53 @@ export default function App() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom <= 48) {
+        setActiveSection('kontak');
+        return;
+      }
+
+      const anchorY = window.innerHeight * 0.32;
+      let current: string = SECTION_IDS[0];
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          current = id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveSection();
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
@@ -50,11 +108,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body transition-colors duration-300 ease-out">
-      <Header theme={theme} onToggleTheme={toggleTheme} />
+      <Header theme={theme} onToggleTheme={toggleTheme} activeSection={activeSection} />
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section id="tentang" className="relative max-w-6xl mx-auto px-lg md:px-2xl pt-3xl pb-2xl md:py-3xl">
+        <section
+          id="tentang"
+          className="scroll-mt-24 relative max-w-6xl mx-auto px-lg md:px-2xl pt-3xl pb-2xl md:py-3xl"
+        >
           {/* Hanging Lamp Switch anchored from top edge of Hero */}
           <div className="absolute top-0 right-4 sm:right-8 lg:right-6 z-20">
             <HangingLampSwitch theme={theme} onToggle={toggleTheme} />
@@ -62,12 +123,9 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-xl lg:gap-2xl">
             <div className="lg:col-span-7 flex flex-col items-start gap-lg">
-              <span
-                role="status"
-                className="inline-flex items-center px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm"
-              >
-                {PROFILE.role}
-              </span>
+              <p className="font-label text-label-sm text-primary-text">
+                {PROFILE.role} · {PROFILE.location}
+              </p>
 
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
                 {PROFILE.name}
@@ -78,12 +136,13 @@ export default function App() {
               </p>
 
               <div className="pt-sm flex flex-wrap items-center gap-lg w-full">
-                <a
-                  href="#kontak"
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
                   className="inline-flex items-center justify-center gap-sm px-lg py-md rounded-[8px] bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap"
                 >
                   {PROFILE.ctaLabel}
-                </a>
+                </button>
 
                 <a
                   href="#arsitektur"
@@ -122,7 +181,7 @@ export default function App() {
         {/* Bagian Keahlian Utama */}
         <section
           id="keahlian"
-          className="max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant"
+          className="scroll-mt-24 max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant"
         >
           <div className="flex flex-col gap-2xl">
             <div className="flex flex-col gap-sm max-w-5xl">
@@ -202,10 +261,87 @@ export default function App() {
           </div>
         </section>
 
+        {/* Bagian Ringkasan Pengalaman Kerja */}
+        <section
+          id="pengalaman"
+          className="scroll-mt-24 max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant"
+        >
+          <div className="flex flex-col gap-2xl">
+            <div className="flex flex-col gap-sm max-w-5xl">
+              <h2 className="font-headline text-headline-lg text-on-surface text-balance">
+                Ringkasan Pengalaman Kerja
+              </h2>
+              <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                Rekam jejak kepemimpinan departemen pemrograman dan eksekusi proyek Full-Stack dari fase analisis kebutuhan hingga rilis produksi.
+              </p>
+            </div>
+
+            <div className="flex flex-col border-t border-outline-variant">
+              {EXPERIENCE_ITEMS.map((exp) => (
+                <article
+                  key={exp.id}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl py-xl border-b border-outline-variant items-start"
+                >
+                  <div className="lg:col-span-4 flex flex-col gap-xs">
+                    <span className="font-mono text-label-sm text-primary-text tabular-nums">
+                      {exp.period}
+                    </span>
+                    <h3 className="font-title text-title-lg text-on-surface text-balance">
+                      {exp.role}
+                    </h3>
+                    <p className="font-label text-label-sm text-on-surface-variant">
+                      {exp.scope}
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-8 flex flex-col gap-md">
+                    <p className="font-body text-body-md text-on-surface text-pretty">
+                      {exp.summary}
+                    </p>
+
+                    {exp.highlights.length > 0 && (
+                      <ul className="flex flex-col gap-sm font-body text-body-sm text-on-surface-variant">
+                        {exp.highlights.map((highlight) => {
+                          const colonIdx = highlight.indexOf(': ');
+                          const hasLead = colonIdx > 0 && colonIdx < 48;
+                          const lead = hasLead ? highlight.slice(0, colonIdx) : null;
+                          const rest = hasLead ? highlight.slice(colonIdx + 2) : highlight;
+
+                          return (
+                            <li key={highlight} className="flex items-start gap-sm">
+                              <span className="text-primary-text font-semibold" aria-hidden="true">
+                                ·
+                              </span>
+                              <span className="text-pretty">
+                                {lead && (
+                                  <strong className="font-semibold text-on-surface">
+                                    {lead}:{' '}
+                                  </strong>
+                                )}
+                                {rest}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+
+                    {exp.skills && (
+                      <p className="pt-xs font-mono text-label-sm text-primary-text text-pretty">
+                        {exp.skills}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Bagian Tech Lead & Systems Architecture */}
         <section
           id="arsitektur"
-          className="max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant"
+          className="scroll-mt-24 max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl border-t border-outline-variant"
         >
           <div className="flex flex-col gap-2xl">
             <div className="flex flex-col gap-sm max-w-5xl">
@@ -265,7 +401,7 @@ export default function App() {
                       onClick={() => setSelectedCaseStudyId(study.id)}
                       className="group cursor-pointer flex flex-col gap-sm p-lg rounded-md bg-surface-container border border-outline transition-[transform,box-shadow,border-color,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:translate-y-0 hover:border-primary hover:bg-surface hover:shadow-[0_12px_28px_-10px_rgba(30,36,32,0.14)] dark:hover:shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] active:shadow-sm"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-sm">
+                      <div className="flex flex-wrap items-baseline justify-between gap-sm">
                         <h4 className="font-title text-title-lg text-on-surface text-balance">
                           <button
                             type="button"
@@ -278,7 +414,7 @@ export default function App() {
                             {study.title}
                           </button>
                         </h4>
-                        <span className="inline-flex items-center px-sm py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface transition-colors duration-200 group-hover:border-primary/50 whitespace-nowrap">
+                        <span className="font-mono text-label-sm text-primary-text whitespace-nowrap">
                           {study.badge}
                         </span>
                       </div>
@@ -353,7 +489,7 @@ export default function App() {
       </main>
 
       {/* Footer Minimalis */}
-      <footer id="kontak" className="w-full border-t border-outline-variant bg-surface">
+      <footer id="kontak" className="scroll-mt-24 w-full border-t border-outline-variant bg-surface">
         <div className="max-w-6xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl flex flex-col gap-xl">
           <div className="flex flex-col items-start gap-lg">
             <div className="flex flex-col gap-sm max-w-5xl w-full">
@@ -361,7 +497,7 @@ export default function App() {
                 Terbuka untuk kolaborasi strategis dan konsultasi kepemimpinan teknis.
               </h2>
               <p className="font-body text-body-md text-on-surface-variant w-full">
-                Silakan hubungi saya secara langsung untuk mendiskusikan peran eksekutif teknologi, audit arsitektur, atau kemitraan rekayasa.
+                Silakan hubungi saya secara langsung untuk mendiskusikan peran eksekutif teknologi, proyek Full-Stack, audit arsitektur, atau konsultasi tim engineering.
               </p>
             </div>
 
@@ -372,9 +508,9 @@ export default function App() {
                 className="inline-flex items-center justify-center gap-sm px-lg py-md rounded-[8px] bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                  mail
+                  chat
                 </span>
-                <span>Kirim Email</span>
+                <span>Kirim Email / WhatsApp</span>
               </button>
 
               <a
